@@ -274,7 +274,8 @@ export function ProviderUsageBar() {
       {!collapsed && reports.length > 0 && (
       <div style={{ display: "flex", flexDirection: "column", gap: 2, minHeight: 0, overflowY: "auto" }}>
       {reports.map((report, index) => {
-        const account = report.accountLabel ?? t("appShell.account", { number: report.accountIndex ?? index + 1 });
+        const quotaAccount = report.provider === "cpa-codex-usage" ? report.tier : undefined;
+        const account = quotaAccount ?? report.accountLabel ?? t("appShell.account", { number: report.accountIndex ?? index + 1 });
         const bucketLabel = usageBucketLabel(report);
         const key = `${report.provider}:${account}:${report.modelId ?? "all"}:${report.tier ?? ""}:${report.bucket ?? ""}:${index}`;
         const best = displayWindowForReport(report, displayWindow);
